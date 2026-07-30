@@ -81,7 +81,10 @@ function renderHeader() {
   const headerContainer = document.getElementById('header-container');
   if (!headerContainer) return;
 
-  const activePage = window.location.pathname.split('/').pop() || 'index.html';
+  let activePage = window.location.pathname.split('/').pop() || 'index.html';
+  if (!activePage || activePage === 'pickupglobal' || activePage === 'pickupglobalpaints' || activePage === 'index') {
+    activePage = 'index.html';
+  }
 
   // MegaMenu HTML for Products
   const megamenuHTML = `
@@ -380,10 +383,11 @@ function renderPageContent() {
   const pageContainer = document.getElementById('main-content');
   if (!pageContainer) return;
 
-  let raw = window.location.pathname.split('/').filter(Boolean).pop() || 'index.html';
-  if (raw.includes('.')) {
-    raw = raw.split('.')[0];
+  let filename = window.location.pathname.split('/').filter(Boolean).pop() || 'index.html';
+  if (!filename || filename === 'pickupglobal' || filename === 'pickupglobalpaints' || filename === 'index.html' || filename === 'index') {
+    filename = 'index.html';
   }
+  let raw = filename.includes('.') ? filename.split('.')[0] : filename;
   const path = raw.toLowerCase();
 
   if (path === 'index' || path === '' || path === 'index.html') {
