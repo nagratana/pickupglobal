@@ -1,0 +1,516 @@
+/* style.css - Custom CSS for Pickup Global Paints Website */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Urbanist:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --primary-purple: #540A59;
+  --secondary-purple: #AC2949;
+  --accent-brown: #B98356;
+  --accent-gold: #A36C45;
+  --subhead-blue: #0566A7;
+  --hover-yellow: #FFF300;
+  --text-dark: #333333;
+  --bg-light: #F8F4EE;
+  --bg-sand: #EDE2D4;
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Urbanist', 'Inter', sans-serif;
+  color: var(--text-dark);
+  background-color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Smooth Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-purple);
+  border-radius: 5px;
+  transition: background 0.3s var(--ease-smooth);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary-purple);
+}
+
+/* Global Smooth Interactive Elements */
+a, button, input, select, textarea, .carousel-dot, .service-panel-active, .service-panel-inactive {
+  transition: all 0.35s var(--ease-smooth);
+}
+
+img {
+  transition: transform 0.6s var(--ease-smooth), opacity 0.6s var(--ease-smooth), filter 0.6s var(--ease-smooth);
+  will-change: transform;
+}
+
+/* Right Fixed Social Bar */
+.fixed-social-sidebar {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.social-btn-fixed {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: transform 0.4s var(--ease-bounce), filter 0.3s var(--ease-smooth);
+}
+
+.social-btn-fixed:hover {
+  transform: scale(1.18);
+  filter: brightness(1.15);
+}
+
+/* Hero Carousel Slide Animation - Ultra Smooth Crossfade & Subtle Zoom */
+.slide-item {
+  display: none;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 0.8s var(--ease-smooth), transform 0.8s var(--ease-smooth);
+  will-change: opacity, transform;
+}
+
+.slide-item.active {
+  display: block;
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Product Carousel Slide Animation */
+.prod-slide-item {
+  display: none;
+  opacity: 0;
+  transform: translateY(8px) scale(0.99);
+  transition: opacity 0.7s var(--ease-smooth), transform 0.7s var(--ease-smooth);
+  will-change: opacity, transform;
+}
+
+.prod-slide-item.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Carousel Indicators */
+.carousel-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: all 0.4s var(--ease-smooth);
+}
+
+.carousel-dot:hover {
+  background: rgba(255,255,255,0.7);
+  transform: scale(1.2);
+}
+
+.carousel-dot.active {
+  width: 36px;
+  border-radius: 20px;
+  background: #FFF300;
+}
+
+/* Header Navbar Styles */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  transition: all 0.35s var(--ease-smooth);
+  background-color: #540A59;
+  color: #ffffff;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: #ffffff;
+  transition: color 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
+}
+
+.nav-link:hover, .nav-link.active {
+  color: #ebd6b6;
+  transform: translateY(-1px);
+}
+
+/* Navbar separator line divider */
+.nav-divider {
+  width: 1px;
+  height: 24px;
+  background-color: rgba(255, 255, 255, 0.3);
+  margin-left: 12px;
+}
+
+/* Mega Menu Dropdown Container */
+.megamenu-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background-color: #ffffff;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  z-index: 99;
+  color: #333333;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+}
+
+.megamenu-dropdown.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  animation: smoothFadeDown 0.35s var(--ease-smooth) forwards;
+}
+
+/* Vertical Services Dropdown Panel */
+.services-dropdown-panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 280px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  padding: 12px 0;
+  z-index: 99;
+  color: #111111;
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.services-dropdown-panel.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  animation: smoothFadeDown 0.35s var(--ease-smooth) forwards;
+}
+
+.services-dropdown-item {
+  display: block;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #222222;
+  transition: all 0.25s var(--ease-smooth);
+}
+
+.services-dropdown-item:hover {
+  background-color: #f5edfc;
+  color: #540A59;
+  padding-left: 28px;
+}
+
+@keyframes smoothFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Buttons */
+.btn-purple {
+  background-color: var(--primary-purple);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 28px;
+  font-weight: 600;
+  transition: all 0.35s var(--ease-smooth);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-purple:hover {
+  background-color: var(--secondary-purple);
+  color: #FFF300;
+  box-shadow: 0 10px 25px rgba(84, 10, 89, 0.3);
+  transform: translateY(-3px);
+}
+
+/* Multi-Panel Service Accordion Section Styles (Exact to pickupglobalpaints.com) */
+.services-accordion-container {
+  display: flex;
+  width: 100%;
+  gap: 16px;
+  min-height: 480px;
+  overflow: hidden;
+}
+
+.service-accordion-item {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  flex: 0.65;
+  transition: flex 0.6s var(--ease-smooth), background-color 0.6s var(--ease-smooth), box-shadow 0.6s var(--ease-smooth);
+  will-change: flex;
+}
+
+.service-accordion-item.active {
+  flex: 4;
+  background-color: #ede6d7;
+  padding: 32px;
+  cursor: default;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.service-accordion-item .active-content {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-smooth) 0.15s;
+}
+
+.service-accordion-item.active .active-content {
+  display: flex;
+  opacity: 1;
+}
+
+.service-accordion-item .inactive-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(84, 10, 89, 0.6) 0%, rgba(84, 10, 89, 0.9) 100%);
+  z-index: 10;
+  transition: opacity 0.4s var(--ease-smooth);
+}
+
+.service-accordion-item.active .inactive-overlay {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.service-accordion-item:not(.active):hover .inactive-overlay {
+  background: linear-gradient(to bottom, rgba(172, 41, 73, 0.5) 0%, rgba(84, 10, 89, 0.8) 100%);
+}
+
+.service-accordion-item img.bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  filter: blur(1px);
+  transition: transform 0.8s var(--ease-smooth), filter 0.5s var(--ease-smooth);
+}
+
+.service-accordion-item.active img.bg-img {
+  display: none;
+}
+
+.service-accordion-item:not(.active):hover img.bg-img {
+  transform: scale(1.08);
+  filter: blur(0);
+}
+
+/* Vertical Rotated Text for Inactive Panels */
+.vertical-title-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 24px 8px;
+  color: #ffffff;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-smooth);
+}
+
+.service-accordion-item.active .vertical-title-wrap {
+  opacity: 0;
+}
+
+.vertical-number {
+  font-size: 20px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 20px;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* Slanted Banner Cut Shape for Paints Page */
+.paint-banner-slanted {
+  clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+  position: relative;
+}
+
+/* Painting Page Organic Pill Shape Image Container */
+.painting-pill-wrap {
+  border-radius: 120px 40px 120px 40px;
+  border: 4px solid #fde68a;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
+}
+
+.painting-pill-wrap:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.18);
+}
+
+/* Burgundy Crimson Footer styling */
+.footer-burgundy {
+  background: linear-gradient(to right, #4c030d, #7c1a2e, #4c030d);
+  border-top: 4px solid var(--accent-brown);
+}
+
+/* Lightbox Modal */
+.lightbox-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-smooth);
+}
+
+.lightbox-modal.active {
+  display: flex;
+  opacity: 1;
+}
+
+/* WHAT CUSTOMER SAY? Testimonials Section Styling */
+.testimonial-section-bg {
+  background-image: url('Images/Home/Testmonial.webp');
+  background-position: top center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.testimonial-pod-container {
+  position: relative;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  min-height: 301px;
+  background-image: url('Images/Home/Group-1.png');
+  background-position: center center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+}
+
+.testimonial-quote-icon {
+  position: absolute;
+  left: 65px;
+  top: 60px;
+  z-index: 10;
+}
+
+.testimonial-content-area {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding-left: 135px;
+  padding-right: 255px;
+  padding-top: 15px;
+  padding-bottom: 25px;
+}
+
+.testimonial-slide-item {
+  display: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.7s var(--ease-smooth), transform 0.7s var(--ease-smooth);
+  will-change: opacity, transform;
+}
+
+.testimonial-slide-item.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card Hover Micro-Interactions */
+.hover-lift {
+  transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+}
+
+@media (max-width: 850px) {
+  .testimonial-pod-container {
+    min-height: 250px;
+  }
+  .testimonial-quote-icon {
+    left: 35px;
+    top: 35px;
+  }
+  .testimonial-content-area {
+    padding-left: 85px;
+    padding-right: 170px;
+    padding-top: 10px;
+    padding-bottom: 15px;
+  }
+}
+
+@media (max-width: 640px) {
+  .testimonial-pod-container {
+    min-height: 220px;
+    background-size: cover;
+    border-radius: 28px;
+  }
+  .testimonial-quote-icon {
+    left: 20px;
+    top: 25px;
+  }
+  .testimonial-quote-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+  .testimonial-content-area {
+    padding-left: 60px;
+    padding-right: 110px;
+    padding-top: 10px;
+    padding-bottom: 15px;
+  }
+}
