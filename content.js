@@ -350,6 +350,7 @@ const SITE_DATA = {
 
   // Complete Catalog of ALL 13 Products from Images/Paints
   paintsPage: {
+    headerBgImage: "Images/Paints/header_bg.webp",
     subtagline: "FOR INTERIOR & EXTERIOR WALLS",
     title: "Paints",
     items: [
@@ -359,6 +360,7 @@ const SITE_DATA = {
         name: "PG BEAUTY - (Interior Emulsion)",
         description: "'PG Beauty transforms interiors into soothing, comforting spaces. Its soft-sheen finish, smooth flow, and elegant colour clarity uplift every room — making beauty feel effortless and everlasting.'",
         image: "Images/Paints/PG-BUTIYA.png",
+        infoImage: "Images/Paints/Produact1.png",
         bgColor: "#4a8b44",
         btnBg: "#540a59"
       },
@@ -368,6 +370,7 @@ const SITE_DATA = {
         name: "PG LOTUS - (Advanced Interior Luxury Emulsion)",
         description: "'PG Lotus embodies luxury in its purest form. Silky-smooth textures, rich finish depth, and exceptional colour retention come together to create interiors that feel premium, polished, and truly timeless.'",
         image: "Images/Paints/PG-LOTUS.png",
+        infoImage: "Images/Paints/Produact3.png",
         bgColor: "#7c2a26",
         btnBg: "#540a59"
       },
@@ -377,6 +380,7 @@ const SITE_DATA = {
         name: "PG PROFESSIONAL - (Exterior Luxury Emulsion)",
         description: "'PG Professional represents the pinnacle of exterior performance. Built with advanced German technology, it delivers a refined, weatherproof coat that endures, protects, and elevates architectural beauty.'",
         image: "Images/Paints/PG-PRofitional.png",
+        infoImage: "Images/Paints/Produact4.png",
         bgColor: "#613296",
         btnBg: "#540a59"
       },
@@ -386,6 +390,7 @@ const SITE_DATA = {
         name: "PG KAVACH WALL PUTTY- (Smooth Finish)",
         description: "PG Kavach Wall Putty delivers a perfectly smooth and durable wall surface. Its superior adhesion, excellent filling capacity, and fine finish create an ideal base for long-lasting, beautiful paintwork.",
         image: "Images/Paints/pg-kavacha-Wall-Putty.png",
+        infoImage: "Images/Paints/Produact2.png",
         bgColor: "#337e85",
         btnBg: "#540a59"
       },
@@ -395,6 +400,7 @@ const SITE_DATA = {
         name: "PG GUARD - (Advanced Exterior Emulsion)",
         description: "PG Guard stands firm against harsh elements, offering homes a shield of enduring outdoor strength and weather resistance.",
         image: "Images/Paints/PG-Gards.png",
+        infoImage: "Images/Paints/Produact5.png",
         bgColor: "#c85a17",
         btnBg: "#540a59"
       },
@@ -404,6 +410,7 @@ const SITE_DATA = {
         name: "PG KAVACH - (Advanced Walls Primer)",
         description: "PG Kavach Wall Primer provides superior adhesion and damp-resistant coverage for long-lasting topcoat adhesion.",
         image: "Images/Paints/PG-Kavacha.png",
+        infoImage: "Images/Paints/Produact6.png",
         bgColor: "#1e5b8e",
         btnBg: "#540a59"
       },
@@ -413,6 +420,7 @@ const SITE_DATA = {
         name: "PG DECORATIVE - (Specialty Wall Coating)",
         description: "PG Decorative combines rich artistic textures and protective polymers to add distinct elegance to feature walls.",
         image: "Images/Paints/PG-Decorative.png",
+        infoImage: "Images/Paints/Produact7.png",
         bgColor: "#82295b",
         btnBg: "#540a59"
       },
@@ -422,6 +430,7 @@ const SITE_DATA = {
         name: "PG INDUSTRIAL GUARD - (Heavy Duty Performance Coating)",
         description: "Engineered for high resilience in industrial applications, resisting chemicals, abrasions, and extreme mechanical wear.",
         image: "Images/Paints/PG-Industrial-gurd.png",
+        infoImage: "Images/Paints/Produact8.png",
         bgColor: "#3d405b",
         btnBg: "#540a59"
       },
@@ -431,6 +440,7 @@ const SITE_DATA = {
         name: "PG KAVACH TEXTURE 255 - (Stylism Wall Finish)",
         description: "Premium stylus wall finish providing architectural grain and anti-cracking reinforcement for exterior facades.",
         image: "Images/Paints/pg-kavacha-texture.png",
+        infoImage: "Images/Paints/Produact11.png",
         bgColor: "#588157",
         btnBg: "#540a59"
       },
@@ -440,6 +450,7 @@ const SITE_DATA = {
         name: "PG ORGANIC - (Eco-Friendly Luxury Emulsion)",
         description: "Zero VOC, non-toxic organic formulation ensuring healthy indoor air quality alongside rich, washable matte aesthetics.",
         image: "Images/Paints/PG-Organic.png",
+        infoImage: "Images/Paints/Produact14.png",
         bgColor: "#2a9d8f",
         btnBg: "#540a59"
       },
@@ -449,6 +460,7 @@ const SITE_DATA = {
         name: "PG PROTECT - (All Weather Barrier Coat)",
         description: "High-grade weather barrier shield coat defending exterior masonry from algae growth, salt efflorescence, and heavy rainfall.",
         image: "Images/Paints/PG-Protact.png",
+        infoImage: "Images/Paints/Produact9.png",
         bgColor: "#457b9d",
         btnBg: "#540a59"
       },
@@ -458,6 +470,7 @@ const SITE_DATA = {
         name: "PG LOTUS SILK - (Luxury Sheen Finish)",
         description: "Advanced luxury interior sheen formulation delivering unmatched touch softness and light-reflecting room vibrancy.",
         image: "Images/Paints/PG-Louts.png",
+        infoImage: "Images/Paints/Produact12.png",
         bgColor: "#9b2226",
         btnBg: "#540a59"
       },
@@ -467,6 +480,7 @@ const SITE_DATA = {
         name: "PG KAVACH PUTTY - (Ultra Smooth Base)",
         description: "High-whiteness white cement based putty designed to level surface imperfections prior to interior painting.",
         image: "Images/Paints/pg-kavacha-Putty.png",
+        infoImage: "Images/Paints/Produact13.png",
         bgColor: "#0077b6",
         btnBg: "#540a59"
       }
@@ -475,6 +489,7 @@ const SITE_DATA = {
 
   // Complete Catalog of ALL 11 Texture Products from Images/Textures
   texturesPage: {
+    headerBgImage: "Images/Textures/header_bg.webp",
     subtagline: "FOR INTERIOR WALLS",
     title: "Textures",
     items: [
@@ -571,6 +586,7 @@ const SITE_DATA = {
 
   // Complete Catalog of ALL 13 Wallpaper Products from Images/Wallpapers
   wallpapersPage: {
+    headerBgImage: "Images/Wallpapers/header_bg.webp",
     subtagline: "FOR INTERIOR WALLS",
     title: "Wallpapers",
     items: [
@@ -683,6 +699,7 @@ const SITE_DATA = {
 
   // Painting Page Data
   paintingPage: {
+    headerBgImage: "Images/Painting/header_bg.png",
     subtagline: "OUR SERVICES",
     title: "Painting",
     services: [
@@ -766,6 +783,7 @@ const SITE_DATA = {
 
   // Interior Solutions Page Data
   interiorPage: {
+    headerBgImage: "Images/Interior solutions/header_bg.webp",
     subtagline: "OUR SERVICES",
     title: "Interior Solutions",
     services: [
@@ -842,6 +860,7 @@ const SITE_DATA = {
 
   // Waterproofing Page Data
   waterproofingPage: {
+    headerBgImage: "Images/Waterproofing/header_bg.webp",
     subtagline: "OUR SERVICES",
     title: "Waterproofing",
     services: [
@@ -904,6 +923,7 @@ const SITE_DATA = {
 
   // Sleek Kitchen Page Data
   sleekKitchenPage: {
+    headerBgImage: "Images/Sleek Kitchen/header_bg.webp",
     subtagline: "OUR SERVICES",
     title: "Sleek Kitchen",
     services: [
@@ -966,6 +986,7 @@ const SITE_DATA = {
 
   // Bathroom Design & Execution Page Data (Media 1 to 5)
   bathroomPage: {
+    headerBgImage: "Images/Bathroom design & execution/header_bg.webp",
     subtagline: "OUR SERVICES",
     title: "Bathroom Design & Execution",
     services: [
@@ -1049,6 +1070,7 @@ const SITE_DATA = {
 
   // Wood & Steel Furniture Page Data (Exact match to Media)
   woodSteelFurniturePage: {
+    headerBgImage: "Images/Wood & Steel Furniture/header_bg.webp",
     hero: {
       tagline: "OUR SERVICES",
       title: "Wood & Steel Furniture",
@@ -1131,6 +1153,7 @@ const SITE_DATA = {
 
   // Interior Design Accessories Supply Page Data (Exact match to Media)
   interiorDesignAccessoriesSupplyPage: {
+    headerBgImage: "Images/Interior Design Accessories Supply/header_bg.webp",
     hero: {
       tagline: "OUR SERVICES",
       title: "Interior Design Accessories Supply",

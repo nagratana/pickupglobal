@@ -83,19 +83,21 @@ img {
   filter: brightness(1.15);
 }
 
-/* Hero Carousel Slide Animation - Ultra Smooth Crossfade & Subtle Zoom */
+/* Hero Carousel Slide Animation - Absolute Crossfade */
 .slide-item {
-  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   opacity: 0;
-  transform: scale(1.02);
-  transition: opacity 0.8s var(--ease-smooth), transform 0.8s var(--ease-smooth);
-  will-change: opacity, transform;
+  z-index: 0;
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
 }
 
 .slide-item.active {
-  display: block;
   opacity: 1;
-  transform: scale(1);
+  z-index: 1;
 }
 
 /* Product Carousel Slide Animation */
@@ -111,6 +113,42 @@ img {
   display: block;
   opacity: 1;
   transform: translateY(0) scale(1);
+}
+
+/* Alternating Product Scroll Entrance Animations */
+.scroll-animate-left {
+  opacity: 0;
+  transform: translateX(-100px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.scroll-animate-right {
+  opacity: 0;
+  transform: translateX(100px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.scroll-animate-left.is-visible,
+.scroll-animate-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 640px) {
+  .scroll-animate-left {
+    transform: translateX(-30px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+  .scroll-animate-right {
+    transform: translateX(30px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
 }
 
 /* Carousel Indicators */
@@ -371,22 +409,17 @@ img {
 
 /* Slanted Banner Cut Shape for Paints Page */
 .paint-banner-slanted {
-  clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+  clip-path: polygon(0 8%, 35% 15%, 100% 0, 100% 92%, 35% 100%, 0 92%);
   position: relative;
 }
 
-/* Painting Page Organic Pill Shape Image Container */
-.painting-pill-wrap {
-  border-radius: 120px 40px 120px 40px;
-  border: 4px solid #fde68a;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-  overflow: hidden;
-  transition: transform 0.5s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
-}
-
-.painting-pill-wrap:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 30px 60px rgba(0,0,0,0.18);
+/* Painting Page Image Container - Raw Display */
+.painting-pill-wrap,
+.painting-pill-wrap-left {
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
 }
 
 /* Burgundy Crimson Footer styling */
@@ -453,18 +486,23 @@ img {
   padding-bottom: 25px;
 }
 
-.testimonial-slide-item {
-  display: none;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.7s var(--ease-smooth), transform 0.7s var(--ease-smooth);
-  will-change: opacity, transform;
+.testimonial-viewport {
+  width: 100%;
+  overflow: hidden;
 }
 
-.testimonial-slide-item.active {
-  display: block;
-  opacity: 1;
-  transform: translateY(0);
+.testimonial-track {
+  display: flex;
+  width: 100%;
+  transition: transform 1.4s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.testimonial-slide-item {
+  width: 100%;
+  flex: 0 0 100%;
+  min-width: 100%;
+  box-sizing: border-box;
 }
 
 /* Card Hover Micro-Interactions */
@@ -513,4 +551,25 @@ img {
     padding-top: 10px;
     padding-bottom: 15px;
   }
+}
+
+/* Hero Carousel Slide Items - 100% Flex Sizing */
+#hero-slides-track {
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+#hero-slides-track .slide-item {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 100% !important;
+}
+
+#hero-slides-track .slide-item img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
 }

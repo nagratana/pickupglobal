@@ -499,8 +499,8 @@ function renderPageContent() {
 // Render Homepage Content
 function renderHomePage(container) {
   const slidesHTML = SITE_DATA.heroSlides.map((slide, idx) => `
-    <div class="slide-item ${idx === 0 ? 'active' : ''} w-full h-full bg-center bg-cover transition-opacity duration-700 ease-in-out absolute inset-0"
-         style="background-image: url('${slide.image}');">
+    <div class="slide-item${idx === 0 ? ' active' : ''}" data-slide-index="${idx}">
+      <img src="${slide.image}" alt="${slide.alt || 'Pickup Global Paints'}" style="width:100%;height:100%;object-fit:cover;display:block;">
     </div>
   `).join('');
 
@@ -512,21 +512,21 @@ function renderHomePage(container) {
 
   container.innerHTML = `
     <!-- Hero Slider Section -->
-    <section class="relative overflow-hidden w-full h-[calc(100vh-88px)] bg-purple-950">
-      <div id="hero-slides-wrapper" class="relative w-full h-full">
+    <section style="position:relative;overflow:hidden;width:100%;height:90vh;min-height:450px;background:#1a0244;">
+      <div id="hero-slides-wrapper" style="position:relative;width:100%;height:100%;">
         ${slidesHTML}
       </div>
 
       <!-- Navigation Arrows -->
-      <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/35 hover:bg-black/50 text-white flex items-center justify-center transition-colors">
-        <i class="fas fa-chevron-left text-sm md:text-lg"></i>
+      <button onclick="prevSlide()" style="position:absolute;left:16px;top:50%;transform:translateY(-50%);z-index:30;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,0.35);color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;">
+        <i class="fas fa-chevron-left"></i>
       </button>
-      <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/35 hover:bg-black/50 text-white flex items-center justify-center transition-colors">
-        <i class="fas fa-chevron-right text-sm md:text-lg"></i>
+      <button onclick="nextSlide()" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:30;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,0.35);color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;">
+        <i class="fas fa-chevron-right"></i>
       </button>
 
       <!-- Carousel Navigation Dots -->
-      <div class="absolute bottom-4 left-0 right-0 z-30 flex justify-center gap-3">
+      <div style="position:absolute;bottom:16px;left:0;right:0;z-index:30;display:flex;justify-content:center;gap:12px;">
         ${SITE_DATA.heroSlides.map((_, idx) => `
           <span onclick="setSlide(${idx})" class="carousel-dot ${idx === 0 ? 'active' : ''}"></span>
         `).join('')}
@@ -751,17 +751,32 @@ function renderHomePage(container) {
 
           <!-- Testimonials Content Carousel Box -->
           <div class="testimonial-content-area">
-            ${SITE_DATA.testimonials.items.map((item, idx) => `
-              <div class="testimonial-slide-item ${idx === 0 ? 'active' : ''}">
-                <p class="text-sm sm:text-[15px] md:text-[16px] text-[#333333] font-normal leading-relaxed">
-                  “${item.quote}”
-                </p>
-                <div class="mt-4">
-                  <h4 class="text-sm sm:text-base font-bold text-[#222222] leading-tight">${item.name}</h4>
-                  <p class="text-xs sm:text-sm font-normal text-[#666666] mt-0.5">${item.role}</p>
-                </div>
+            <div class="testimonial-viewport">
+              <div class="testimonial-track" id="testimonial-track">
+                ${SITE_DATA.testimonials.items.map((item) => `
+                  <div class="testimonial-slide-item">
+                    <p class="text-sm sm:text-[15px] md:text-[16px] text-[#333333] font-normal leading-relaxed">
+                      “${item.quote}”
+                    </p>
+                    <div class="mt-4">
+                      <h4 class="text-sm sm:text-base font-bold text-[#222222] leading-tight">${item.name}</h4>
+                      <p class="text-xs sm:text-sm font-normal text-[#666666] mt-0.5">${item.role}</p>
+                    </div>
+                  </div>
+                `).join('')}
+                ${(SITE_DATA.testimonials.items && SITE_DATA.testimonials.items.length > 0) ? `
+                  <div class="testimonial-slide-item">
+                    <p class="text-sm sm:text-[15px] md:text-[16px] text-[#333333] font-normal leading-relaxed">
+                      “${SITE_DATA.testimonials.items[0].quote}”
+                    </p>
+                    <div class="mt-4">
+                      <h4 class="text-sm sm:text-base font-bold text-[#222222] leading-tight">${SITE_DATA.testimonials.items[0].name}</h4>
+                      <p class="text-xs sm:text-sm font-normal text-[#666666] mt-0.5">${SITE_DATA.testimonials.items[0].role}</p>
+                    </div>
+                  </div>
+                ` : ''}
               </div>
-            `).join('')}
+            </div>
           </div>
         </div>
       </div>
@@ -1029,30 +1044,35 @@ function renderAboutPage(container) {
 function renderPaintsPage(container) {
   const pp = SITE_DATA.paintsPage;
 
-  const bannersHTML = pp.items.map(item => `
-    <div class="paint-banner-slanted py-16 px-6 sm:px-12 my-8 text-white" style="background-color: ${item.bgColor};">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-6">
-          <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block">${item.tagline}</span>
-          <h2 class="text-3xl md:text-4xl font-black leading-tight">${item.name}</h2>
-          <p class="text-white/90 text-sm md:text-base leading-relaxed italic">${item.description}</p>
-          <div class="pt-2">
-            <button onclick="openProductModal('${item.id}')" class="bg-[#540a59] hover:bg-purple-900 text-white font-bold rounded-full py-3 px-8 text-sm transition-colors shadow-lg">
-              More Info
-            </button>
+  const bannersHTML = pp.items.map((item, idx) => {
+    const animClass = idx % 2 === 0 ? 'scroll-animate-left' : 'scroll-animate-right';
+    return `
+      <div class="relative my-8 ${animClass}">
+        <div class="paint-banner-slanted py-16 px-6 sm:px-12 text-white relative z-10" style="background-color: ${item.bgColor};">
+          <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+            <div class="lg:col-span-7 space-y-6">
+              <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block">${item.tagline}</span>
+              <h2 class="text-3xl md:text-5xl font-black leading-tight">${item.name}</h2>
+              <p class="text-white/90 text-sm md:text-base leading-relaxed italic">${item.description}</p>
+              <div class="pt-2">
+                <button onclick="openProductModal('${item.id}')" class="bg-[#540a59] hover:bg-purple-900 text-white border border-white/30 font-bold rounded-full py-3.5 px-9 text-sm transition-colors shadow-lg">
+                  More Info
+                </button>
+              </div>
+            </div>
+            <div class="lg:col-span-5 flex justify-center relative">
+              <img src="${item.image}" alt="${item.name}" class="h-80 md:h-[400px] object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300 relative z-10">
+            </div>
           </div>
         </div>
-        <div class="lg:col-span-5 flex justify-center">
-          <img src="${item.image}" alt="${item.name}" class="h-80 md:h-96 object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300">
-        </div>
       </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
   container.innerHTML = `
-    <!-- Top Green Header Banner with Dripping Purple Decorator -->
-    <div class="relative bg-[#3e7441] text-white pt-16 pb-20 text-center overflow-hidden">
-      <!-- Dripping Purple Paint Overlay -->
+    <!-- Header Banner with Downloaded Header Background -->
+    <div class="relative bg-cover bg-center text-white pt-20 pb-24 text-center overflow-hidden" style="background-image: url('${pp.headerBgImage}');">
+      <div class="absolute inset-0 bg-black/50 z-0"></div>
       <div class="absolute top-0 left-0 w-full overflow-hidden leading-none z-10">
         <svg class="w-full h-16 text-[#540a59] fill-current" viewBox="0 0 1200 45" preserveAspectRatio="none">
           <path d="M0,0 L1200,0 L1200,8 C1170,8 1160,28 1150,28 C1140,28 1130,8 1100,8 C1070,8 1060,38 1050,38 C1040,38 1030,8 1000,8 C970,8 960,18 950,18 C870,8 860,32 850,32 C840,32 830,8 800,8 C770,8 760,22 750,22 C740,22 730,8 700,8 C670,8 660,42 650,42 C640,42 630,8 600,8 C570,8 560,20 550,20 C540,20 530,8 500,8 C470,8 460,35 450,35 C440,35 430,8 400,8 C370,8 360,18 350,18 C340,18 330,8 300,8 C270,8 260,30 250,30 C240,30 230,8 200,8 C170,8 160,25 150,25 C140,25 130,8 100,8 C70,8 60,40 50,40 C40,40 30,8 0,8 Z"></path>
@@ -1060,46 +1080,60 @@ function renderPaintsPage(container) {
       </div>
 
       <div class="relative z-20 max-w-4xl mx-auto px-4 mt-6">
-        <span class="text-white/90 font-extrabold text-xs tracking-widest uppercase block mb-1">${pp.subtagline}</span>
-        <h1 class="text-4xl md:text-6xl font-black text-white">${pp.title}</h1>
+        <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block mb-1">${pp.subtagline}</span>
+        <h1 class="text-4xl md:text-6xl font-black text-white drop-shadow-md">${pp.title}</h1>
       </div>
     </div>
 
     <!-- Product Banners (All 13 Products) -->
-    <div class="py-8 bg-white space-y-4">
+    <div class="py-8 bg-white space-y-4 overflow-hidden">
       ${bannersHTML}
     </div>
   `;
+
+  initScrollAnimations();
 }
 
 // Render ALL 11 Texture Products on Textures Catalog Page
 function renderTexturesPage(container) {
   const tp = SITE_DATA.texturesPage;
 
-  const bannersHTML = tp.items.map(item => `
-    <div class="py-16 px-6 sm:px-12 my-6 text-white rounded-3xl shadow-xl mx-4 max-w-7xl md:mx-auto" style="${item.bgStyle}">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-6">
-          <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block">${item.tagline}</span>
-          <h2 class="text-3xl md:text-4xl font-black leading-tight">${item.name}</h2>
-          <p class="text-white/90 text-sm md:text-base leading-relaxed italic">${item.description}</p>
-          <div class="pt-2">
-            <button onclick="openProductModal('${item.id}')" class="bg-[#540a59] hover:bg-purple-900 text-white font-bold rounded-full py-3 px-8 text-sm transition-colors shadow-lg">
-              More Info
-            </button>
+  const bannersHTML = tp.items.map((item, idx) => {
+    const animClass = idx % 2 === 0 ? 'scroll-animate-left' : 'scroll-animate-right';
+    return `
+      <div class="relative my-10 py-16 px-6 sm:px-12 text-white overflow-hidden ${animClass}" style="background-color: ${item.bgColor || '#337e85'};">
+        <!-- Top Waves Separator SVG (Media 1) -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-none z-10">
+          <svg class="w-full h-16 sm:h-20 text-white fill-current" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,0 L1200,0 L1200,40 C1000,90 850,20 600,70 C350,120 150,30 0,60 Z"></path>
+          </svg>
+        </div>
+
+        <div class="relative z-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block">${item.tagline}</span>
+            <h2 class="text-3xl md:text-5xl font-black leading-tight">${item.name}</h2>
+            <p class="text-white/90 text-sm md:text-base leading-relaxed italic">${item.description}</p>
+          </div>
+          <div class="lg:col-span-5 flex justify-center relative">
+            <img src="${item.image}" alt="${item.name}" class="h-80 md:h-[400px] object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300 relative z-10">
           </div>
         </div>
-        <div class="lg:col-span-5 flex justify-center">
-          <img src="${item.image}" alt="${item.name}" class="h-80 md:h-96 object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300">
+
+        <!-- Bottom Waves Separator SVG (Media 1) -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-10 transform rotate-180">
+          <svg class="w-full h-16 sm:h-20 text-white fill-current" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,0 L1200,0 L1200,40 C1000,90 850,20 600,70 C350,120 150,30 0,60 Z"></path>
+          </svg>
         </div>
       </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
   container.innerHTML = `
-    <!-- Top Green Header Banner with Dripping Purple Decorator -->
-    <div class="relative bg-[#3e7441] text-white pt-16 pb-20 text-center overflow-hidden">
-      <!-- Dripping Purple Paint Overlay -->
+    <!-- Header Banner with Downloaded Header Background -->
+    <div class="relative bg-cover bg-center text-white pt-20 pb-24 text-center overflow-hidden" style="background-image: url('${tp.headerBgImage}');">
+      <div class="absolute inset-0 bg-black/50 z-0"></div>
       <div class="absolute top-0 left-0 w-full overflow-hidden leading-none z-10">
         <svg class="w-full h-16 text-[#540a59] fill-current" viewBox="0 0 1200 45" preserveAspectRatio="none">
           <path d="M0,0 L1200,0 L1200,8 C1170,8 1160,28 1150,28 C1140,28 1130,8 1100,8 C1070,8 1060,38 1050,38 C1040,38 1030,8 1000,8 C970,8 960,18 950,18 C870,8 860,32 850,32 C840,32 830,8 800,8 C770,8 760,22 750,22 C740,22 730,8 700,8 C670,8 660,42 650,42 C640,42 630,8 600,8 C570,8 560,20 550,20 C540,20 530,8 500,8 C470,8 460,35 450,35 C440,35 430,8 400,8 C370,8 360,18 350,18 C340,18 330,8 300,8 C270,8 260,30 250,30 C240,30 230,8 200,8 C170,8 160,25 150,25 C140,25 130,8 100,8 C70,8 60,40 50,40 C40,40 30,8 0,8 Z"></path>
@@ -1107,60 +1141,60 @@ function renderTexturesPage(container) {
       </div>
 
       <div class="relative z-20 max-w-4xl mx-auto px-4 mt-6">
-        <span class="text-white/90 font-extrabold text-xs tracking-widest uppercase block mb-1">${tp.subtagline}</span>
-        <h1 class="text-4xl md:text-6xl font-black text-white">${tp.title}</h1>
+        <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block mb-1">${tp.subtagline}</span>
+        <h1 class="text-4xl md:text-6xl font-black text-white drop-shadow-md">${tp.title}</h1>
       </div>
     </div>
 
     <!-- Texture Banners List -->
-    <div class="py-8 bg-white space-y-4">
+    <div class="py-8 bg-white space-y-4 overflow-hidden">
       ${bannersHTML}
     </div>
   `;
+
+  initScrollAnimations();
 }
 
 // Render ALL 13 Wallpaper Products on Wallpapers Page
 function renderWallpapersPage(container) {
   const wp = SITE_DATA.wallpapersPage;
 
-  const bannersHTML = wp.items.map(item => `
-    <div class="relative my-10 py-16 px-6 sm:px-12 text-white overflow-hidden" style="background-color: ${item.bgColor};">
-      <!-- Dripping White Paint SVG at Top of Banner -->
-      <div class="absolute top-0 left-0 w-full overflow-hidden leading-none z-10">
-        <svg class="w-full h-12 text-white fill-current" viewBox="0 0 1200 45" preserveAspectRatio="none">
-          <path d="M0,0 L1200,0 L1200,8 C1170,8 1160,28 1150,28 C1140,28 1130,8 1100,8 C1070,8 1060,38 1050,38 C1040,38 1030,8 1000,8 C970,8 960,18 950,18 C870,8 860,32 850,32 C840,32 830,8 800,8 C770,8 760,22 750,22 C740,22 730,8 700,8 C670,8 660,42 650,42 C640,42 630,8 600,8 C570,8 560,20 550,20 C540,20 530,8 500,8 C470,8 460,35 450,35 C440,35 430,8 400,8 C370,8 360,18 350,18 C340,18 330,8 300,8 C270,8 260,30 250,30 C240,30 230,8 200,8 C170,8 160,25 150,25 C140,25 130,8 100,8 C70,8 60,40 50,40 C40,40 30,8 0,8 Z"></path>
-        </svg>
-      </div>
+  const bannersHTML = wp.items.map((item, idx) => {
+    const animClass = idx % 2 === 0 ? 'scroll-animate-left' : 'scroll-animate-right';
+    return `
+      <div class="relative my-10 py-16 px-6 sm:px-12 text-white overflow-hidden ${animClass}" style="background-color: ${item.bgColor || '#7c2a26'};">
+        <!-- Top Dripping Paint Droplets SVG (Media 2) -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-none z-10">
+          <svg class="w-full h-20 sm:h-24 text-white fill-current" viewBox="0 0 1200 80" preserveAspectRatio="none">
+            <path d="M0,0 L1200,0 L1200,10 C1180,10 1175,45 1165,45 C1155,45 1150,10 1120,10 C1100,10 1090,65 1075,65 C1060,65 1050,10 1020,10 C1000,10 990,35 980,35 C970,35 960,10 930,10 C910,10 900,55 885,55 C870,55 860,10 830,10 C810,10 800,75 780,75 C760,75 750,10 720,10 C700,10 690,40 680,40 C670,40 660,10 630,10 C610,10 600,60 585,60 C570,60 560,10 530,10 C510,10 500,45 490,45 C480,45 470,10 440,10 C420,10 410,70 395,70 C380,70 370,10 340,10 C320,10 310,35 300,35 C290,35 280,10 250,10 C230,10 220,55 205,55 C190,55 180,10 150,10 C130,10 120,40 110,40 C100,40 90,10 60,10 C40,10 30,65 15,65 C5,65 0,10 0,10 Z"></path>
+          </svg>
+        </div>
 
-      <div class="relative z-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-6">
-          <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block">${item.tagline}</span>
-          <h2 class="text-3xl md:text-4xl font-black leading-tight">${item.name}</h2>
-          <p class="text-white/90 text-sm md:text-base leading-relaxed italic">${item.description}</p>
-          <div class="pt-2">
-            <button onclick="openProductModal('${item.id}')" class="bg-[#540a59] hover:bg-purple-900 text-white font-bold rounded-full py-3 px-8 text-sm transition-colors shadow-lg">
-              More Info
-            </button>
+        <div class="relative z-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block">${item.tagline}</span>
+            <h2 class="text-3xl md:text-5xl font-black leading-tight">${item.name}</h2>
+            <p class="text-white/90 text-sm md:text-base leading-relaxed italic">${item.description}</p>
+          </div>
+          <div class="lg:col-span-5 flex justify-center relative">
+            <img src="${item.image}" alt="${item.name}" class="h-80 md:h-[400px] object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300 relative z-10">
           </div>
         </div>
-        <div class="lg:col-span-5 flex justify-center">
-          <img src="${item.image}" alt="${item.name}" class="h-80 md:h-96 object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300">
+
+        <!-- Bottom Dripping Paint Droplets SVG (Media 2) -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-10 transform rotate-180">
+          <svg class="w-full h-20 sm:h-24 text-white fill-current" viewBox="0 0 1200 80" preserveAspectRatio="none">
+            <path d="M0,0 L1200,0 L1200,10 C1180,10 1175,45 1165,45 C1155,45 1150,10 1120,10 C1000,10 990,35 980,35 C970,35 960,10 930,10 C910,10 900,55 885,55 C870,55 860,10 830,10 C810,10 800,75 780,75 C760,75 750,10 720,10 C700,10 690,40 680,40 C670,40 660,10 630,10 C610,10 600,60 585,60 C570,60 560,10 530,10 C510,10 500,45 490,45 C480,45 470,10 440,10 C420,10 410,70 395,70 C380,70 370,10 340,10 C320,10 310,35 300,35 C290,35 280,10 250,10 C230,10 220,55 205,55 C190,55 180,10 150,10 C130,10 120,40 110,40 C100,40 90,10 60,10 C40,10 30,65 15,65 C5,65 0,10 0,10 Z"></path>
+          </svg>
         </div>
       </div>
-
-      <!-- Dripping White Paint SVG at Bottom of Banner -->
-      <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-10 transform rotate-180">
-        <svg class="w-full h-12 text-white fill-current" viewBox="0 0 1200 45" preserveAspectRatio="none">
-          <path d="M0,0 L1200,0 L1200,8 C1170,8 1160,28 1150,28 C1140,28 1130,8 1100,8 C1070,8 1060,38 1050,38 C1040,38 1030,8 1000,8 C970,8 960,18 950,18 C870,8 860,32 850,32 C840,32 830,8 800,8 C770,8 760,22 750,22 C740,22 730,8 700,8 C670,8 660,42 650,42 C640,42 630,8 600,8 C570,8 560,20 550,20 C540,20 530,8 500,8 C470,8 460,35 450,35 C440,35 430,8 400,8 C370,8 360,18 350,18 C340,18 330,8 300,8 C270,8 260,30 250,30 C240,30 230,8 200,8 C170,8 160,25 150,25 C140,25 130,8 100,8 C70,8 60,40 50,40 C40,40 30,8 0,8 Z"></path>
-        </svg>
-      </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
   container.innerHTML = `
-    <!-- Top Green Header Banner with Dripping Purple Decorator -->
-    <div class="relative bg-[#3e7441] text-white pt-16 pb-20 text-center overflow-hidden">
-      <!-- Dripping Purple Paint Overlay -->
+    <!-- Header Banner with Downloaded Header Background -->
+    <div class="relative bg-cover bg-center text-white pt-20 pb-24 text-center overflow-hidden" style="background-image: url('${wp.headerBgImage}');">
+      <div class="absolute inset-0 bg-black/50 z-0"></div>
       <div class="absolute top-0 left-0 w-full overflow-hidden leading-none z-10">
         <svg class="w-full h-16 text-[#540a59] fill-current" viewBox="0 0 1200 45" preserveAspectRatio="none">
           <path d="M0,0 L1200,0 L1200,8 C1170,8 1160,28 1150,28 C1140,28 1130,8 1100,8 C1070,8 1060,38 1050,38 C1040,38 1030,8 1000,8 C970,8 960,18 950,18 C870,8 860,32 850,32 C840,32 830,8 800,8 C770,8 760,22 750,22 C740,22 730,8 700,8 C670,8 660,42 650,42 C640,42 630,8 600,8 C570,8 560,20 550,20 C540,20 530,8 500,8 C470,8 460,35 450,35 C440,35 430,8 400,8 C370,8 360,18 350,18 C340,18 330,8 300,8 C270,8 260,30 250,30 C240,30 230,8 200,8 C170,8 160,25 150,25 C140,25 130,8 100,8 C70,8 60,40 50,40 C40,40 30,8 0,8 Z"></path>
@@ -1168,14 +1202,24 @@ function renderWallpapersPage(container) {
       </div>
 
       <div class="relative z-20 max-w-4xl mx-auto px-4 mt-6">
-        <span class="text-white/90 font-extrabold text-xs tracking-widest uppercase block mb-1">${wp.subtagline}</span>
-        <h1 class="text-4xl md:text-6xl font-black text-white">${wp.title}</h1>
+        <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block mb-1">${wp.subtagline}</span>
+        <h1 class="text-4xl md:text-6xl font-black text-white drop-shadow-md">${wp.title}</h1>
       </div>
     </div>
 
     <!-- Wallpaper Banners List -->
-    <div class="py-4 bg-white">
+    <div class="py-4 bg-white space-y-4 overflow-hidden">
       ${bannersHTML}
+    </div>
+  `;
+
+  initScrollAnimations();
+}
+
+function createServiceImgHTML(image, title) {
+  return `
+    <div class="lg:col-span-6 flex justify-center relative my-4">
+      <img src="${image}" alt="${title}" class="max-w-md w-full h-auto object-contain">
     </div>
   `;
 }
@@ -1187,16 +1231,9 @@ function renderPaintingPage(container) {
   const servicesHTML = pt.services.map((srv, idx) => {
     const isGrayBg = idx % 2 !== 0;
     const isImgLeft = srv.imgLeft;
+    const animClass = idx % 2 === 0 ? 'scroll-animate-left' : 'scroll-animate-right';
 
-    const imgCol = `
-      <div class="lg:col-span-6 flex justify-center relative">
-        <!-- Paint Splash Graphic Accent -->
-        <div class="absolute -inset-4 bg-gradient-to-br from-purple-600/30 to-amber-500/30 rounded-full blur-2xl -z-10"></div>
-        <div class="painting-pill-wrap max-w-md w-full h-80 sm:h-96 shadow-2xl relative">
-          <img src="${srv.image}" alt="${srv.title}" class="w-full h-full object-cover">
-        </div>
-      </div>
-    `;
+    const imgCol = createServiceImgHTML(srv.image, srv.title, isImgLeft);
 
     const textCol = `
       <div class="lg:col-span-6 space-y-4">
@@ -1207,7 +1244,7 @@ function renderPaintingPage(container) {
     `;
 
     return `
-      <div class="py-20 ${isGrayBg ? 'bg-gray-50' : 'bg-white'}">
+      <div class="py-20 ${isGrayBg ? 'bg-gray-50' : 'bg-white'} overflow-hidden ${animClass}">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           ${isImgLeft ? `${imgCol}${textCol}` : `${textCol}${imgCol}`}
         </div>
@@ -1226,8 +1263,9 @@ function renderPaintingPage(container) {
   `).join('');
 
   container.innerHTML = `
-    <!-- Top Green Header Banner with Dripping Purple Decorator -->
-    <div class="relative bg-[#3e7441] text-white pt-16 pb-20 text-center overflow-hidden">
+    <!-- Top Header Banner with Downloaded Header Background (Media 1 / DevTools match) -->
+    <div class="relative bg-cover bg-center text-white pt-20 pb-24 text-center overflow-hidden" style="background-image: url('${pt.headerBgImage}');">
+      <div class="absolute inset-0 bg-black/40 z-0"></div>
       <div class="absolute top-0 left-0 w-full overflow-hidden leading-none z-10">
         <svg class="w-full h-16 text-[#540a59] fill-current" viewBox="0 0 1200 45" preserveAspectRatio="none">
           <path d="M0,0 L1200,0 L1200,8 C1170,8 1160,28 1150,28 C1140,28 1130,8 1100,8 C1070,8 1060,38 1050,38 C1040,38 1030,8 1000,8 C970,8 960,18 950,18 C870,8 860,32 850,32 C840,32 830,8 800,8 C770,8 760,22 750,22 C740,22 730,8 700,8 C670,8 660,42 650,42 C640,42 630,8 600,8 C570,8 560,20 550,20 C540,20 530,8 500,8 C470,8 460,35 450,35 C440,35 430,8 400,8 C370,8 360,18 350,18 C340,18 330,8 300,8 C270,8 260,30 250,30 C240,30 230,8 200,8 C170,8 160,25 150,25 C140,25 130,8 100,8 C70,8 60,40 50,40 C40,40 30,8 0,8 Z"></path>
@@ -1235,8 +1273,8 @@ function renderPaintingPage(container) {
       </div>
 
       <div class="relative z-20 max-w-4xl mx-auto px-4 mt-6">
-        <span class="text-white/90 font-extrabold text-xs tracking-widest uppercase block mb-1">${pt.subtagline}</span>
-        <h1 class="text-4xl md:text-6xl font-black text-white">${pt.title}</h1>
+        <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block mb-1">${pt.subtagline}</span>
+        <h1 class="text-4xl md:text-6xl font-black text-white drop-shadow-md">${pt.title}</h1>
       </div>
     </div>
 
@@ -1306,7 +1344,7 @@ function renderPaintingPage(container) {
 
     <!-- Framed Interior & Exterior House Painting Services Section -->
     <div class="py-12 bg-white px-4 mb-16">
-      <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-12 bg-white shadow-xl border-4 border-[#540a59]">
+      <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-12 bg-white shadow-xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           <!-- Left Text Column -->
@@ -1316,18 +1354,17 @@ function renderPaintingPage(container) {
             <p class="text-gray-600 text-sm leading-relaxed">${pt.framedSection.description}</p>
           </div>
 
-          <!-- Right Curved Image Column -->
+          <!-- Right Image Column -->
           <div class="lg:col-span-5 flex justify-center relative">
-            <div class="absolute -inset-4 bg-gradient-to-br from-purple-600/30 to-amber-500/30 rounded-full blur-2xl -z-10"></div>
-            <div class="painting-pill-wrap max-w-md w-full h-80 shadow-2xl relative">
-              <img src="${pt.framedSection.image}" alt="${pt.framedSection.title}" class="w-full h-full object-cover">
-            </div>
+            <img src="${pt.framedSection.image}" alt="${pt.framedSection.title}" class="max-w-md w-full h-auto object-contain">
           </div>
 
         </div>
       </div>
     </div>
   `;
+
+  initScrollAnimations();
 }
 
 // Render Interior Solutions Page exact to Media 1 to 5
@@ -1337,16 +1374,9 @@ function renderInteriorPage(container) {
   const servicesHTML = ip.services.map((srv, idx) => {
     const isGrayBg = idx % 2 !== 0;
     const isImgLeft = srv.imgLeft;
+    const animClass = idx % 2 === 0 ? 'scroll-animate-left' : 'scroll-animate-right';
 
-    const imgCol = `
-      <div class="lg:col-span-6 flex justify-center relative">
-        <!-- Paint Splash Graphic Accent -->
-        <div class="absolute -inset-4 bg-gradient-to-br from-purple-600/30 to-amber-500/30 rounded-full blur-2xl -z-10"></div>
-        <div class="painting-pill-wrap max-w-md w-full h-80 sm:h-96 shadow-2xl relative">
-          <img src="${srv.image}" alt="${srv.title}" class="w-full h-full object-cover">
-        </div>
-      </div>
-    `;
+    const imgCol = createServiceImgHTML(srv.image, srv.title, isImgLeft);
 
     const textCol = `
       <div class="lg:col-span-6 space-y-4">
@@ -1357,7 +1387,7 @@ function renderInteriorPage(container) {
     `;
 
     return `
-      <div class="py-20 ${isGrayBg ? 'bg-gray-50' : 'bg-white'}">
+      <div class="py-20 ${isGrayBg ? 'bg-gray-50' : 'bg-white'} overflow-hidden ${animClass}">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           ${isImgLeft ? `${imgCol}${textCol}` : `${textCol}${imgCol}`}
         </div>
@@ -1376,8 +1406,9 @@ function renderInteriorPage(container) {
   `).join('');
 
   container.innerHTML = `
-    <!-- Top Green Header Banner with Dripping Purple Decorator -->
-    <div class="relative bg-[#3e7441] text-white pt-16 pb-20 text-center overflow-hidden">
+    <!-- Top Header Banner with Downloaded Header Background -->
+    <div class="relative bg-cover bg-center text-white pt-20 pb-24 text-center overflow-hidden" style="background-image: url('${ip.headerBgImage}');">
+      <div class="absolute inset-0 bg-black/40 z-0"></div>
       <div class="absolute top-0 left-0 w-full overflow-hidden leading-none z-10">
         <svg class="w-full h-16 text-[#540a59] fill-current" viewBox="0 0 1200 45" preserveAspectRatio="none">
           <path d="M0,0 L1200,0 L1200,8 C1170,8 1160,28 1150,28 C1140,28 1130,8 1100,8 C1070,8 1060,38 1050,38 C1040,38 1030,8 1000,8 C970,8 960,18 950,18 C870,8 860,32 850,32 C840,32 830,8 800,8 C770,8 760,22 750,22 C740,22 730,8 700,8 C670,8 660,42 650,42 C640,42 630,8 600,8 C570,8 560,20 550,20 C540,20 530,8 500,8 C470,8 460,35 450,35 C440,35 430,8 400,8 C370,8 360,18 350,18 C340,18 330,8 300,8 C270,8 260,30 250,30 C240,30 230,8 200,8 C170,8 160,25 150,25 C140,25 130,8 100,8 C70,8 60,40 50,40 C40,40 30,8 0,8 Z"></path>
@@ -1385,8 +1416,8 @@ function renderInteriorPage(container) {
       </div>
 
       <div class="relative z-20 max-w-4xl mx-auto px-4 mt-6">
-        <span class="text-white/90 font-extrabold text-xs tracking-widest uppercase block mb-1">${ip.subtagline}</span>
-        <h1 class="text-4xl md:text-6xl font-black text-white">${ip.title}</h1>
+        <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block mb-1">${ip.subtagline}</span>
+        <h1 class="text-4xl md:text-6xl font-black text-white drop-shadow-md">${ip.title}</h1>
       </div>
     </div>
 
@@ -1456,7 +1487,7 @@ function renderInteriorPage(container) {
 
     <!-- Framed Interior & Exterior House Painting Services Section -->
     <div class="py-12 bg-white px-4 mb-16">
-      <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-12 bg-white shadow-xl border-4 border-[#540a59]">
+      <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-12 bg-white shadow-xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           <!-- Left Text Column -->
@@ -1466,18 +1497,17 @@ function renderInteriorPage(container) {
             <p class="text-gray-600 text-sm leading-relaxed">${ip.framedSection.description}</p>
           </div>
 
-          <!-- Right Curved Image Column -->
+          <!-- Right Image Column -->
           <div class="lg:col-span-5 flex justify-center relative">
-            <div class="absolute -inset-4 bg-gradient-to-br from-purple-600/30 to-amber-500/30 rounded-full blur-2xl -z-10"></div>
-            <div class="painting-pill-wrap max-w-md w-full h-80 shadow-2xl relative">
-              <img src="${ip.framedSection.image}" alt="${ip.framedSection.title}" class="w-full h-full object-cover">
-            </div>
+            <img src="${ip.framedSection.image}" alt="${ip.framedSection.title}" class="max-w-md w-full h-auto object-contain">
           </div>
 
         </div>
       </div>
     </div>
   `;
+
+  initScrollAnimations();
 }
 
 // Render Waterproofing Page exact to Media 1 to 4
@@ -1487,16 +1517,9 @@ function renderWaterproofingPage(container) {
   const servicesHTML = wp.services.map((srv, idx) => {
     const isGrayBg = idx % 2 !== 0;
     const isImgLeft = srv.imgLeft;
+    const animClass = idx % 2 === 0 ? 'scroll-animate-left' : 'scroll-animate-right';
 
-    const imgCol = `
-      <div class="lg:col-span-6 flex justify-center relative">
-        <!-- Paint Splash Graphic Accent -->
-        <div class="absolute -inset-4 bg-gradient-to-br from-purple-600/30 to-amber-500/30 rounded-full blur-2xl -z-10"></div>
-        <div class="painting-pill-wrap max-w-md w-full h-80 sm:h-96 shadow-2xl relative">
-          <img src="${srv.image}" alt="${srv.title}" class="w-full h-full object-cover">
-        </div>
-      </div>
-    `;
+    const imgCol = createServiceImgHTML(srv.image, srv.title, isImgLeft);
 
     const textCol = `
       <div class="lg:col-span-6 space-y-4">
@@ -1507,7 +1530,7 @@ function renderWaterproofingPage(container) {
     `;
 
     return `
-      <div class="py-20 ${isGrayBg ? 'bg-gray-50' : 'bg-white'}">
+      <div class="py-20 ${isGrayBg ? 'bg-gray-50' : 'bg-white'} overflow-hidden ${animClass}">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           ${isImgLeft ? `${imgCol}${textCol}` : `${textCol}${imgCol}`}
         </div>
@@ -1526,8 +1549,9 @@ function renderWaterproofingPage(container) {
   `).join('');
 
   container.innerHTML = `
-    <!-- Top Green Header Banner with Dripping Purple Decorator -->
-    <div class="relative bg-[#3e7441] text-white pt-16 pb-20 text-center overflow-hidden">
+    <!-- Top Header Banner with Downloaded Header Background -->
+    <div class="relative bg-cover bg-center text-white pt-20 pb-24 text-center overflow-hidden" style="background-image: url('${wp.headerBgImage}');">
+      <div class="absolute inset-0 bg-black/40 z-0"></div>
       <div class="absolute top-0 left-0 w-full overflow-hidden leading-none z-10">
         <svg class="w-full h-16 text-[#540a59] fill-current" viewBox="0 0 1200 45" preserveAspectRatio="none">
           <path d="M0,0 L1200,0 L1200,8 C1170,8 1160,28 1150,28 C1140,28 1130,8 1100,8 C1070,8 1060,38 1050,38 C1040,38 1030,8 1000,8 C970,8 960,18 950,18 C870,8 860,32 850,32 C840,32 830,8 800,8 C770,8 760,22 750,22 C740,22 730,8 700,8 C670,8 660,42 650,42 C640,42 630,8 600,8 C570,8 560,20 550,20 C540,20 530,8 500,8 C470,8 460,35 450,35 C440,35 430,8 400,8 C370,8 360,18 350,18 C340,18 330,8 300,8 C270,8 260,30 250,30 C240,30 230,8 200,8 C170,8 160,25 150,25 C140,25 130,8 100,8 C70,8 60,40 50,40 C40,40 30,8 0,8 Z"></path>
@@ -1535,8 +1559,8 @@ function renderWaterproofingPage(container) {
       </div>
 
       <div class="relative z-20 max-w-4xl mx-auto px-4 mt-6">
-        <span class="text-white/90 font-extrabold text-xs tracking-widest uppercase block mb-1">${wp.subtagline}</span>
-        <h1 class="text-4xl md:text-6xl font-black text-white">${wp.title}</h1>
+        <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block mb-1">${wp.subtagline}</span>
+        <h1 class="text-4xl md:text-6xl font-black text-white drop-shadow-md">${wp.title}</h1>
       </div>
     </div>
 
@@ -1606,7 +1630,7 @@ function renderWaterproofingPage(container) {
 
     <!-- Framed Interior & Exterior House Painting Services Section -->
     <div class="py-12 bg-white px-4 mb-16">
-      <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-12 bg-white shadow-xl border-4 border-[#540a59]">
+      <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-12 bg-white shadow-xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           <!-- Left Text Column -->
@@ -1616,18 +1640,17 @@ function renderWaterproofingPage(container) {
             <p class="text-gray-600 text-sm leading-relaxed">${wp.framedSection.description}</p>
           </div>
 
-          <!-- Right Curved Image Column -->
+          <!-- Right Image Column -->
           <div class="lg:col-span-5 flex justify-center relative">
-            <div class="absolute -inset-4 bg-gradient-to-br from-purple-600/30 to-amber-500/30 rounded-full blur-2xl -z-10"></div>
-            <div class="painting-pill-wrap max-w-md w-full h-80 shadow-2xl relative">
-              <img src="${wp.framedSection.image}" alt="${wp.framedSection.title}" class="w-full h-full object-cover">
-            </div>
+            <img src="${wp.framedSection.image}" alt="${wp.framedSection.title}" class="max-w-md w-full h-auto object-contain">
           </div>
 
         </div>
       </div>
     </div>
   `;
+
+  initScrollAnimations();
 }
 
 // Render Sleek Kitchen Page exact to Media 1 to 4
@@ -1637,16 +1660,9 @@ function renderSleekKitchenPage(container) {
   const servicesHTML = sk.services.map((srv, idx) => {
     const isGrayBg = idx % 2 !== 0;
     const isImgLeft = srv.imgLeft;
+    const animClass = idx % 2 === 0 ? 'scroll-animate-left' : 'scroll-animate-right';
 
-    const imgCol = `
-      <div class="lg:col-span-6 flex justify-center relative">
-        <!-- Paint Splash Graphic Accent -->
-        <div class="absolute -inset-4 bg-gradient-to-br from-purple-600/30 to-amber-500/30 rounded-full blur-2xl -z-10"></div>
-        <div class="painting-pill-wrap max-w-md w-full h-80 sm:h-96 shadow-2xl relative">
-          <img src="${srv.image}" alt="${srv.title}" class="w-full h-full object-cover">
-        </div>
-      </div>
-    `;
+    const imgCol = createServiceImgHTML(srv.image, srv.title, isImgLeft);
 
     const textCol = `
       <div class="lg:col-span-6 space-y-4">
@@ -1657,7 +1673,7 @@ function renderSleekKitchenPage(container) {
     `;
 
     return `
-      <div class="py-20 ${isGrayBg ? 'bg-gray-50' : 'bg-white'}">
+      <div class="py-20 ${isGrayBg ? 'bg-gray-50' : 'bg-white'} overflow-hidden ${animClass}">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           ${isImgLeft ? `${imgCol}${textCol}` : `${textCol}${imgCol}`}
         </div>
@@ -1676,8 +1692,9 @@ function renderSleekKitchenPage(container) {
   `).join('');
 
   container.innerHTML = `
-    <!-- Top Green Header Banner with Dripping Purple Decorator -->
-    <div class="relative bg-[#3e7441] text-white pt-16 pb-20 text-center overflow-hidden">
+    <!-- Top Header Banner with Downloaded Header Background -->
+    <div class="relative bg-cover bg-center text-white pt-20 pb-24 text-center overflow-hidden" style="background-image: url('${sk.headerBgImage}');">
+      <div class="absolute inset-0 bg-black/40 z-0"></div>
       <div class="absolute top-0 left-0 w-full overflow-hidden leading-none z-10">
         <svg class="w-full h-16 text-[#540a59] fill-current" viewBox="0 0 1200 45" preserveAspectRatio="none">
           <path d="M0,0 L1200,0 L1200,8 C1170,8 1160,28 1150,28 C1140,28 1130,8 1100,8 C1070,8 1060,38 1050,38 C1040,38 1030,8 1000,8 C970,8 960,18 950,18 C870,8 860,32 850,32 C840,32 830,8 800,8 C770,8 760,22 750,22 C740,22 730,8 700,8 C670,8 660,42 650,42 C640,42 630,8 600,8 C570,8 560,20 550,20 C540,20 530,8 500,8 C470,8 460,35 450,35 C440,35 430,8 400,8 C370,8 360,18 350,18 C340,18 330,8 300,8 C270,8 260,30 250,30 C240,30 230,8 200,8 C170,8 160,25 150,25 C140,25 130,8 100,8 C70,8 60,40 50,40 C40,40 30,8 0,8 Z"></path>
@@ -1685,8 +1702,8 @@ function renderSleekKitchenPage(container) {
       </div>
 
       <div class="relative z-20 max-w-4xl mx-auto px-4 mt-6">
-        <span class="text-white/90 font-extrabold text-xs tracking-widest uppercase block mb-1">${sk.subtagline}</span>
-        <h1 class="text-4xl md:text-6xl font-black text-white">${sk.title}</h1>
+        <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block mb-1">${sk.subtagline}</span>
+        <h1 class="text-4xl md:text-6xl font-black text-white drop-shadow-md">${sk.title}</h1>
       </div>
     </div>
 
@@ -1756,7 +1773,7 @@ function renderSleekKitchenPage(container) {
 
     <!-- Framed Interior & Exterior House Painting Services Section -->
     <div class="py-12 bg-white px-4 mb-16">
-      <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-12 bg-white shadow-xl border-4 border-[#540a59]">
+      <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-12 bg-white shadow-xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           <!-- Left Text Column -->
@@ -1766,18 +1783,17 @@ function renderSleekKitchenPage(container) {
             <p class="text-gray-600 text-sm leading-relaxed">${sk.framedSection.description}</p>
           </div>
 
-          <!-- Right Curved Image Column -->
+          <!-- Right Image Column -->
           <div class="lg:col-span-5 flex justify-center relative">
-            <div class="absolute -inset-4 bg-gradient-to-br from-purple-600/30 to-amber-500/30 rounded-full blur-2xl -z-10"></div>
-            <div class="painting-pill-wrap max-w-md w-full h-80 shadow-2xl relative">
-              <img src="${sk.framedSection.image}" alt="${sk.framedSection.title}" class="w-full h-full object-cover">
-            </div>
+            <img src="${sk.framedSection.image}" alt="${sk.framedSection.title}" class="max-w-md w-full h-auto object-contain">
           </div>
 
         </div>
       </div>
     </div>
   `;
+
+  initScrollAnimations();
 }
 
 // Render Bathroom Design & Execution Page exact to Media 1 to 5
@@ -1787,16 +1803,9 @@ function renderBathroomPage(container) {
   const servicesHTML = bp.services.map((srv, idx) => {
     const isGrayBg = idx % 2 !== 0;
     const isImgLeft = srv.imgLeft;
+    const animClass = idx % 2 === 0 ? 'scroll-animate-left' : 'scroll-animate-right';
 
-    const imgCol = `
-      <div class="lg:col-span-6 flex justify-center relative">
-        <!-- Paint Splash Graphic Accent -->
-        <div class="absolute -inset-4 bg-gradient-to-br from-purple-600/30 to-amber-500/30 rounded-full blur-2xl -z-10"></div>
-        <div class="painting-pill-wrap max-w-md w-full h-80 sm:h-96 shadow-2xl relative">
-          <img src="${srv.image}" alt="${srv.title}" class="w-full h-full object-cover">
-        </div>
-      </div>
-    `;
+    const imgCol = createServiceImgHTML(srv.image, srv.title, isImgLeft);
 
     const textCol = `
       <div class="lg:col-span-6 space-y-4">
@@ -1807,7 +1816,7 @@ function renderBathroomPage(container) {
     `;
 
     return `
-      <div class="py-20 ${isGrayBg ? 'bg-gray-50' : 'bg-white'}">
+      <div class="py-20 ${isGrayBg ? 'bg-gray-50' : 'bg-white'} overflow-hidden ${animClass}">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           ${isImgLeft ? `${imgCol}${textCol}` : `${textCol}${imgCol}`}
         </div>
@@ -1826,8 +1835,9 @@ function renderBathroomPage(container) {
   `).join('');
 
   container.innerHTML = `
-    <!-- Top Green Header Banner with Dripping Purple Decorator (Media 1) -->
-    <div class="relative bg-[#3e7441] text-white pt-16 pb-20 text-center overflow-hidden">
+    <!-- Top Header Banner with Downloaded Header Background -->
+    <div class="relative bg-cover bg-center text-white pt-20 pb-24 text-center overflow-hidden" style="background-image: url('${bp.headerBgImage}');">
+      <div class="absolute inset-0 bg-black/40 z-0"></div>
       <div class="absolute top-0 left-0 w-full overflow-hidden leading-none z-10">
         <svg class="w-full h-16 text-[#540a59] fill-current" viewBox="0 0 1200 45" preserveAspectRatio="none">
           <path d="M0,0 L1200,0 L1200,8 C1170,8 1160,28 1150,28 C1140,28 1130,8 1100,8 C1070,8 1060,38 1050,38 C1040,38 1030,8 1000,8 C970,8 960,18 950,18 C870,8 860,32 850,32 C840,32 830,8 800,8 C770,8 760,22 750,22 C740,22 730,8 700,8 C670,8 660,42 650,42 C640,42 630,8 600,8 C570,8 560,20 550,20 C540,20 530,8 500,8 C470,8 460,35 450,35 C440,35 430,8 400,8 C370,8 360,18 350,18 C340,18 330,8 300,8 C270,8 260,30 250,30 C240,30 230,8 200,8 C170,8 160,25 150,25 C140,25 130,8 100,8 C70,8 60,40 50,40 C40,40 30,8 0,8 Z"></path>
@@ -1835,8 +1845,8 @@ function renderBathroomPage(container) {
       </div>
 
       <div class="relative z-20 max-w-4xl mx-auto px-4 mt-6">
-        <span class="text-white/90 font-extrabold text-xs tracking-widest uppercase block mb-1">${bp.subtagline}</span>
-        <h1 class="text-4xl md:text-6xl font-black text-white">${bp.title}</h1>
+        <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block mb-1">${bp.subtagline}</span>
+        <h1 class="text-4xl md:text-6xl font-black text-white drop-shadow-md">${bp.title}</h1>
       </div>
     </div>
 
@@ -1906,7 +1916,7 @@ function renderBathroomPage(container) {
 
     <!-- Framed Interior & Exterior House Painting Services Section (Media 5) -->
     <div class="py-12 bg-white px-4 mb-16">
-      <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-12 bg-white shadow-xl border-4 border-[#540a59]">
+      <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-12 bg-white shadow-xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           <!-- Left Text Column -->
@@ -1916,38 +1926,28 @@ function renderBathroomPage(container) {
             <p class="text-gray-600 text-sm leading-relaxed">${bp.framedSection.description}</p>
           </div>
 
-          <!-- Right Curved Image Column -->
+          <!-- Right Image Column -->
           <div class="lg:col-span-5 flex justify-center relative">
-            <div class="absolute -inset-4 bg-gradient-to-br from-purple-600/30 to-amber-500/30 rounded-full blur-2xl -z-10"></div>
-            <div class="painting-pill-wrap max-w-md w-full h-80 shadow-2xl relative">
-              <img src="${bp.framedSection.image}" alt="${bp.framedSection.title}" class="w-full h-full object-cover">
-            </div>
+            <img src="${bp.framedSection.image}" alt="${bp.framedSection.title}" class="max-w-md w-full h-auto object-contain">
           </div>
 
         </div>
       </div>
     </div>
   `;
+
+  initScrollAnimations();
 }
 
 // Wood & Steel Furniture Page (Media Exact Match)
 function renderWoodSteelFurniturePage(container) {
   const wp = SITE_DATA.woodSteelFurniturePage;
 
-  const servicesHTML = wp.services.map((srv) => {
+  const servicesHTML = wp.services.map((srv, idx) => {
     const isImgLeft = srv.imgLeft;
+    const animClass = idx % 2 === 0 ? 'scroll-animate-left' : 'scroll-animate-right';
 
-    const imgCol = `
-      <div class="lg:col-span-6 flex justify-center relative my-4">
-        <!-- Paint Splash Accent (rambio2.png) behind organic blob frame -->
-        <img src="Images/Home/rambio2.png" alt="Paint Splash" class="absolute -top-10 -left-6 sm:-top-12 sm:-left-8 w-44 sm:w-56 h-auto pointer-events-none select-none z-0">
-        
-        <!-- Organic Blob Frame Container -->
-        <div class="relative z-10 w-full max-w-md h-72 sm:h-88 md:h-96 rounded-[120px_40px_120px_40px] border-4 border-[#FFF9E6] shadow-2xl overflow-hidden bg-white">
-          <img src="${srv.image}" alt="${srv.title}" class="w-full h-full object-cover">
-        </div>
-      </div>
-    `;
+    const imgCol = createServiceImgHTML(srv.image, srv.title, isImgLeft);
 
     const textCol = `
       <div class="lg:col-span-6 space-y-4">
@@ -1958,7 +1958,7 @@ function renderWoodSteelFurniturePage(container) {
     `;
 
     return `
-      <div class="py-20 ${srv.bgClass || 'bg-white'}">
+      <div class="py-20 ${srv.bgClass || 'bg-white'} overflow-hidden ${animClass}">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           ${isImgLeft ? `${imgCol}${textCol}` : `${textCol}${imgCol}`}
         </div>
@@ -1977,10 +1977,10 @@ function renderWoodSteelFurniturePage(container) {
   `).join('');
 
   container.innerHTML = `
-    <!-- Top Hero Banner with Dripping Purple Paint Decorator (Media 1) -->
-    <div class="relative bg-purple-950 text-white pt-16 pb-24 text-center overflow-hidden bg-cover bg-center" style="background-image: url('${wp.hero.image}');">
+    <!-- Top Hero Banner with Downloaded Header Background (Media 1) -->
+    <div class="relative bg-cover bg-center text-white pt-20 pb-24 text-center overflow-hidden" style="background-image: url('${wp.headerBgImage || wp.hero.image}');">
       <!-- Dark Overlay -->
-      <div class="absolute inset-0 bg-black/45 z-0"></div>
+      <div class="absolute inset-0 bg-black/40 z-0"></div>
 
       <!-- Dripping Purple Paint Overlay -->
       <div class="absolute top-0 left-0 w-full overflow-hidden leading-none z-10">
@@ -1990,8 +1990,8 @@ function renderWoodSteelFurniturePage(container) {
       </div>
 
       <div class="relative z-20 max-w-4xl mx-auto px-4 mt-6">
-        <span class="text-white/90 font-extrabold text-xs tracking-widest uppercase block mb-1">${wp.hero.tagline}</span>
-        <h1 class="text-4xl md:text-6xl font-black text-white">${wp.hero.title}</h1>
+        <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block mb-1">${wp.hero.tagline}</span>
+        <h1 class="text-4xl md:text-6xl font-black text-white drop-shadow-md">${wp.hero.title}</h1>
       </div>
     </div>
 
@@ -2073,39 +2073,28 @@ function renderWoodSteelFurniturePage(container) {
             <p class="text-gray-600 text-sm leading-relaxed">${wp.framedSection.description}</p>
           </div>
 
-          <!-- Right Curved Image Column -->
+          <!-- Right Image Column -->
           <div class="lg:col-span-5 flex justify-center relative">
-            <!-- Paint Splash Accent (rambio2.png) behind organic blob frame -->
-            <img src="Images/Home/rambio2.png" alt="Paint Splash" class="absolute -top-10 -left-6 sm:-top-12 sm:-left-8 w-44 sm:w-56 h-auto pointer-events-none select-none z-0">
-            <div class="relative z-10 w-full max-w-md h-72 sm:h-80 rounded-[120px_40px_120px_40px] border-4 border-[#FFF9E6] shadow-2xl overflow-hidden bg-white">
-              <img src="${wp.framedSection.image}" alt="${wp.framedSection.title}" class="w-full h-full object-cover">
-            </div>
+            <img src="${wp.framedSection.image}" alt="${wp.framedSection.title}" class="max-w-md w-full h-auto object-contain">
           </div>
 
         </div>
       </div>
     </div>
   `;
+
+  initScrollAnimations();
 }
 
 // Interior Design Accessories Supply Page (Media Exact Match)
 function renderInteriorDesignAccessoriesSupplyPage(container) {
   const wp = SITE_DATA.interiorDesignAccessoriesSupplyPage;
 
-  const servicesHTML = wp.services.map((srv) => {
+  const servicesHTML = wp.services.map((srv, idx) => {
     const isImgLeft = srv.imgLeft;
+    const animClass = idx % 2 === 0 ? 'scroll-animate-left' : 'scroll-animate-right';
 
-    const imgCol = `
-      <div class="lg:col-span-6 flex justify-center relative my-4">
-        <!-- Paint Splash Accent (rambio2.png) behind organic blob frame -->
-        <img src="Images/Home/rambio2.png" alt="Paint Splash" class="absolute -top-10 -left-6 sm:-top-12 sm:-left-8 w-44 sm:w-56 h-auto pointer-events-none select-none z-0">
-        
-        <!-- Organic Blob Frame Container -->
-        <div class="relative z-10 w-full max-w-md h-72 sm:h-88 md:h-96 rounded-[120px_40px_120px_40px] border-4 border-[#FFF9E6] shadow-2xl overflow-hidden bg-white">
-          <img src="${srv.image}" alt="${srv.title}" class="w-full h-full object-cover">
-        </div>
-      </div>
-    `;
+    const imgCol = createServiceImgHTML(srv.image, srv.title, isImgLeft);
 
     const textCol = `
       <div class="lg:col-span-6 space-y-4">
@@ -2116,7 +2105,7 @@ function renderInteriorDesignAccessoriesSupplyPage(container) {
     `;
 
     return `
-      <div class="py-20 ${srv.bgClass || 'bg-white'}">
+      <div class="py-20 ${srv.bgClass || 'bg-white'} overflow-hidden ${animClass}">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           ${isImgLeft ? `${imgCol}${textCol}` : `${textCol}${imgCol}`}
         </div>
@@ -2135,10 +2124,10 @@ function renderInteriorDesignAccessoriesSupplyPage(container) {
   `).join('');
 
   container.innerHTML = `
-    <!-- Top Hero Banner with Dripping Purple Paint Decorator (Media 1) -->
-    <div class="relative bg-purple-950 text-white pt-16 pb-24 text-center overflow-hidden bg-cover bg-center" style="background-image: url('${wp.hero.image}');">
+    <!-- Top Hero Banner with Downloaded Header Background (Media 1) -->
+    <div class="relative bg-cover bg-center text-white pt-20 pb-24 text-center overflow-hidden" style="background-image: url('${wp.headerBgImage || wp.hero.image}');">
       <!-- Dark Overlay -->
-      <div class="absolute inset-0 bg-black/45 z-0"></div>
+      <div class="absolute inset-0 bg-black/40 z-0"></div>
 
       <!-- Dripping Purple Paint Overlay -->
       <div class="absolute top-0 left-0 w-full overflow-hidden leading-none z-10">
@@ -2148,8 +2137,8 @@ function renderInteriorDesignAccessoriesSupplyPage(container) {
       </div>
 
       <div class="relative z-20 max-w-4xl mx-auto px-4 mt-6">
-        <span class="text-white/90 font-extrabold text-xs tracking-widest uppercase block mb-1">${wp.hero.tagline}</span>
-        <h1 class="text-4xl md:text-6xl font-black text-white">${wp.hero.title}</h1>
+        <span class="text-yellow-300 font-extrabold text-xs tracking-widest uppercase block mb-1">${wp.hero.tagline}</span>
+        <h1 class="text-4xl md:text-6xl font-black text-white drop-shadow-md">${wp.hero.title}</h1>
       </div>
     </div>
 
@@ -2171,7 +2160,7 @@ function renderInteriorDesignAccessoriesSupplyPage(container) {
 
     <!-- Get in Touch Form Box Section (Media 4) -->
     <div class="py-12 bg-white px-4">
-      <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-12 text-white shadow-2xl border-2 border-lime-400 relative overflow-hidden" 
+      <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-12 text-white shadow-2xl relative overflow-hidden" 
            style="background: linear-gradient(135deg, #1b0a38 0%, #471168 40%, #a21c56 70%, #d82b45 100%);">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
@@ -2221,7 +2210,7 @@ function renderInteriorDesignAccessoriesSupplyPage(container) {
 
     <!-- Framed Interior & Exterior House Painting Services Section (Media 5) -->
     <div class="py-12 bg-white px-4 mb-16">
-      <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-12 bg-white shadow-xl border-4 border-[#540a59]">
+      <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-12 bg-white shadow-xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           <!-- Left Text Column -->
@@ -2233,9 +2222,7 @@ function renderInteriorDesignAccessoriesSupplyPage(container) {
 
           <!-- Right Curved Image Column -->
           <div class="lg:col-span-5 flex justify-center relative">
-            <!-- Paint Splash Accent (rambio2.png) behind organic blob frame -->
-            <img src="Images/Home/rambio2.png" alt="Paint Splash" class="absolute -top-10 -left-6 sm:-top-12 sm:-left-8 w-44 sm:w-56 h-auto pointer-events-none select-none z-0">
-            <div class="relative z-10 w-full max-w-md h-72 sm:h-80 rounded-[120px_40px_120px_40px] border-4 border-[#FFF9E6] shadow-2xl overflow-hidden bg-white">
+            <div class="relative z-10 w-full max-w-md h-72 sm:h-80 rounded-[120px_40px_120px_40px] shadow-2xl overflow-hidden bg-white">
               <img src="${wp.framedSection.image}" alt="${wp.framedSection.title}" class="w-full h-full object-cover">
             </div>
           </div>
@@ -2244,6 +2231,8 @@ function renderInteriorDesignAccessoriesSupplyPage(container) {
       </div>
     </div>
   `;
+
+  initScrollAnimations();
 }
 
 // All Colours Page (Media 2, 3, 4 & 5 Exact Match)
@@ -2251,10 +2240,10 @@ function renderAllColoursPage(container) {
   const pageData = SITE_DATA.allColoursPage;
 
   const colorCardsHTML = pageData.colors.map(c => `
-    <div class="bg-[#F8F5EE] p-8 rounded-3xl text-center shadow-sm hover:shadow-md transition-all">
-      <div class="w-36 h-36 sm:w-40 sm:h-40 mx-auto rounded-full shadow-inner ${c.isWhite ? 'border border-gray-200' : ''}" style="background-color: ${c.hex};"></div>
-      <h3 class="text-base sm:text-lg font-extrabold text-[#111111] mt-6">${c.name}</h3>
-    </div>
+    <a href="${c.name.toLowerCase()}.html" class="bg-[#F8F5EE] p-8 rounded-3xl text-center shadow-sm hover:shadow-md transition-all block cursor-pointer group hover:scale-[1.03] duration-300">
+      <div class="w-36 h-36 sm:w-40 sm:h-40 mx-auto rounded-full shadow-inner group-hover:shadow-lg transition-shadow ${c.isWhite ? 'border border-gray-200' : ''}" style="background-color: ${c.hex};"></div>
+      <h3 class="text-base sm:text-lg font-extrabold text-[#111111] mt-6 group-hover:text-[#540a59] transition-colors">${c.name}</h3>
+    </a>
   `).join('');
 
   const inspirationCardsHTML = pageData.inspirations.map(img => `
@@ -2631,31 +2620,54 @@ function initInteractions() {
 
 // Modal popup
 function openProductModal(id) {
-  const modal = document.getElementById('product-modal');
-  const content = document.getElementById('product-modal-content');
-  if (!modal || !content) return;
+  let modal = document.getElementById('product-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'product-modal';
+    modal.className = 'lightbox-modal';
+    modal.innerHTML = `
+      <div class="bg-white rounded-3xl p-3 sm:p-5 max-w-3xl w-full mx-4 shadow-2xl relative text-gray-900 max-h-[90vh] overflow-y-auto">
+        <button onclick="closeProductModal()" class="absolute top-3 right-4 text-gray-700 hover:text-black text-2xl z-30 bg-white/90 rounded-full w-8 h-8 flex items-center justify-center shadow">
+          <i class="fas fa-times"></i>
+        </button>
+        <div id="product-modal-content"></div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+  }
 
-  const product = (SITE_DATA.wallpapersPage && SITE_DATA.wallpapersPage.items.find(p => p.id === id)) ||
+  const content = document.getElementById('product-modal-content');
+  if (!content) return;
+
+  const product = (SITE_DATA.paintsPage && SITE_DATA.paintsPage.items.find(p => p.id === id)) ||
+                  (SITE_DATA.wallpapersPage && SITE_DATA.wallpapersPage.items.find(p => p.id === id)) ||
                   (SITE_DATA.texturesPage && SITE_DATA.texturesPage.items.find(p => p.id === id)) ||
-                  (SITE_DATA.paintsPage && SITE_DATA.paintsPage.items.find(p => p.id === id)) ||
                   (SITE_DATA.products && SITE_DATA.products.find(p => p.id === id)) ||
                   SITE_DATA.products[0];
 
-  content.innerHTML = `
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-      <div class="bg-purple-950 p-6 rounded-2xl flex justify-center">
-        <img src="${product.image}" alt="${product.name}" class="h-64 object-contain">
+  if (product && product.infoImage) {
+    content.innerHTML = `
+      <div class="flex justify-center items-center w-full">
+        <img src="${product.infoImage}" alt="${product.name}" class="w-full h-auto object-contain rounded-2xl shadow-sm">
       </div>
-      <div class="space-y-4">
-        <span class="bg-amber-400 text-purple-950 text-xs font-bold px-3 py-1 rounded-full uppercase">PRODUCT SPECIFICATION</span>
-        <h3 class="text-2xl font-extrabold text-purple-950">${product.name}</h3>
-        <p class="text-xs text-gray-600 leading-relaxed">${product.description}</p>
-        <a href="contact.html" class="btn-purple w-full justify-center text-xs">
-          Order Product / Request Quote
-        </a>
+    `;
+  } else if (product) {
+    content.innerHTML = `
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+        <div class="bg-purple-950 p-6 rounded-2xl flex justify-center">
+          <img src="${product.image}" alt="${product.name}" class="h-64 object-contain">
+        </div>
+        <div class="space-y-4">
+          <span class="bg-amber-400 text-purple-950 text-xs font-bold px-3 py-1 rounded-full uppercase">PRODUCT SPECIFICATION</span>
+          <h3 class="text-2xl font-extrabold text-purple-950">${product.name}</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">${product.description}</p>
+          <a href="contact.html" class="btn-purple w-full justify-center text-xs">
+            Order Product / Request Quote
+          </a>
+        </div>
       </div>
-    </div>
-  `;
+    `;
+  }
 
   modal.classList.add('active');
 }
@@ -2679,33 +2691,37 @@ let heroSlideTimer = null;
 function initHeroCarousel() {
   const slides = document.querySelectorAll('.slide-item');
   if (!slides || slides.length === 0) return;
+  // Activate the first slide
+  heroSlideIdx = 0;
+  slides[0].classList.add('active');
   if (heroSlideTimer) clearInterval(heroSlideTimer);
   heroSlideTimer = setInterval(() => {
     nextSlide();
-  }, 5000);
+  }, 4500);
 }
 
 function setSlide(idx) {
   const slides = document.querySelectorAll('.slide-item');
   const dots = document.querySelectorAll('.carousel-dot');
   if (!slides || slides.length === 0) return;
-  slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-  dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-  heroSlideIdx = idx;
+  const total = slides.length;
+  heroSlideIdx = ((idx % total) + total) % total;
+  slides.forEach((s, i) => {
+    s.classList.toggle('active', i === heroSlideIdx);
+  });
+  dots.forEach((d, i) => d.classList.toggle('active', i === heroSlideIdx));
 }
 
 function nextSlide() {
   const slides = document.querySelectorAll('.slide-item');
   if (!slides || slides.length === 0) return;
-  heroSlideIdx = (heroSlideIdx + 1) % slides.length;
-  setSlide(heroSlideIdx);
+  setSlide(heroSlideIdx + 1);
 }
 
 function prevSlide() {
   const slides = document.querySelectorAll('.slide-item');
   if (!slides || slides.length === 0) return;
-  heroSlideIdx = (heroSlideIdx - 1 + slides.length) % slides.length;
-  setSlide(heroSlideIdx);
+  setSlide(heroSlideIdx - 1);
 }
 
 let prodSlideIdx = 0;
@@ -2746,17 +2762,31 @@ let testimonialInterval = null;
 let currentTestimonialIdx = 0;
 
 function initTestimonialCarousel() {
+  const track = document.getElementById('testimonial-track');
   const slides = document.querySelectorAll('.testimonial-slide-item');
-  if (!slides || slides.length === 0) return;
+  if (!track || !slides || slides.length <= 1) return;
 
   if (testimonialInterval) clearInterval(testimonialInterval);
   currentTestimonialIdx = 0;
+  track.style.transition = 'transform 1.4s cubic-bezier(0.25, 1, 0.5, 1)';
+  track.style.transform = 'translateX(0%)';
+
+  const totalOriginalSlides = slides.length - 1;
 
   testimonialInterval = setInterval(() => {
-    slides[currentTestimonialIdx].classList.remove('active');
-    currentTestimonialIdx = (currentTestimonialIdx + 1) % slides.length;
-    slides[currentTestimonialIdx].classList.add('active');
-  }, 4500);
+    currentTestimonialIdx++;
+    track.style.transition = 'transform 1.4s cubic-bezier(0.25, 1, 0.5, 1)';
+    track.style.transform = `translateX(-${currentTestimonialIdx * 100}%)`;
+
+    if (currentTestimonialIdx === totalOriginalSlides) {
+      setTimeout(() => {
+        track.style.transition = 'none';
+        currentTestimonialIdx = 0;
+        track.style.transform = 'translateX(0%)';
+        void track.offsetWidth;
+      }, 1400);
+    }
+  }, 3400);
 }
 
 // Render Gallery Page (Media 1, 2, 3 Exact Match)
@@ -2781,8 +2811,11 @@ function renderGalleryPage(container) {
   };
 
   const imagesHTML = pageData.images.map(img => `
-    <div class="mb-6 break-inside-avoid rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 bg-white">
-      <img src="${img}" alt="Pickup Global Paint Gallery" class="w-full h-auto object-cover block" loading="lazy">
+    <div onclick="openGalleryModal('${img}')" class="mb-6 break-inside-avoid rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 bg-white cursor-pointer group relative">
+      <img src="${img}" alt="Pickup Global Paint Gallery" class="w-full h-auto object-cover block group-hover:scale-105 transition-transform duration-300" loading="lazy">
+      <div class="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+        <i class="fas fa-search-plus text-3xl"></i>
+      </div>
     </div>
   `).join('');
 
@@ -2796,4 +2829,86 @@ function renderGalleryPage(container) {
       </div>
     </div>
   `;
+}
+
+let currentGalleryZoom = 1;
+
+function openGalleryModal(imgSrc) {
+  let modal = document.getElementById('gallery-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'gallery-modal';
+    modal.className = 'lightbox-modal';
+    modal.innerHTML = `
+      <div class="bg-black/90 fixed inset-0 z-50 flex flex-col items-center justify-center p-4">
+        <div class="absolute top-4 right-6 flex items-center gap-3 z-50">
+          <button onclick="zoomGalleryImage(0.25)" title="Zoom In" class="bg-white/20 hover:bg-white/40 text-white w-10 h-10 rounded-full flex items-center justify-center text-lg transition-colors shadow">
+            <i class="fas fa-search-plus"></i>
+          </button>
+          <button onclick="zoomGalleryImage(-0.25)" title="Zoom Out" class="bg-white/20 hover:bg-white/40 text-white w-10 h-10 rounded-full flex items-center justify-center text-lg transition-colors shadow">
+            <i class="fas fa-search-minus"></i>
+          </button>
+          <button onclick="resetGalleryZoom()" title="Reset Zoom" class="bg-white/20 hover:bg-white/40 text-white px-4 h-10 rounded-full flex items-center justify-center text-xs font-bold transition-colors shadow">
+            Reset
+          </button>
+          <button onclick="closeGalleryModal()" title="Close" class="bg-white/20 hover:bg-white/40 text-white w-10 h-10 rounded-full flex items-center justify-center text-xl transition-colors shadow ml-2">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="w-full h-full flex items-center justify-center overflow-hidden p-4">
+          <img id="gallery-modal-img" src="" alt="Gallery Preview" class="max-w-full max-h-[85vh] object-contain transition-transform duration-200 select-none">
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+  }
+
+  const img = document.getElementById('gallery-modal-img');
+  if (img) {
+    img.src = imgSrc;
+    currentGalleryZoom = 1;
+    img.style.transform = `scale(1)`;
+  }
+
+  modal.classList.add('active');
+}
+
+function zoomGalleryImage(delta) {
+  const img = document.getElementById('gallery-modal-img');
+  if (!img) return;
+  currentGalleryZoom = Math.min(Math.max(0.5, currentGalleryZoom + delta), 4.0);
+  img.style.transform = `scale(${currentGalleryZoom})`;
+}
+
+function resetGalleryZoom() {
+  const img = document.getElementById('gallery-modal-img');
+  if (!img) return;
+  currentGalleryZoom = 1;
+  img.style.transform = `scale(1)`;
+}
+
+function closeGalleryModal() {
+  const modal = document.getElementById('gallery-modal');
+  if (modal) modal.classList.remove('active');
+}
+
+// Scroll Entrance Intersection Observer
+function initScrollAnimations() {
+  setTimeout(() => {
+    const animatedElements = document.querySelectorAll('.scroll-animate-left, .scroll-animate-right');
+    if (!animatedElements || animatedElements.length === 0) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    animatedElements.forEach(el => observer.observe(el));
+  }, 50);
 }
